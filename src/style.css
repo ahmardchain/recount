@@ -180,3 +180,97 @@ button:hover { background: #f3f3f3; }
   .mode { text-align: left; }
   h1 { font-size: 32px; }
 }
+
+a {
+  color: var(--ink);
+}
+
+.mode a { font-size: 13px; }
+
+code {
+  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+  font-size: 0.88em;
+}
+
+.status-list {
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.status-list div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.status-list dt,
+.status-list dd {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+
+.status-list dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  align-self: center;
+}
+
+.steps {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  column-gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.steps h3,
+.steps p { grid-column: 2; }
+
+.steps h3 {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.steps p {
+  margin: 8px 0 0;
+  color: var(--ink);
+}
+
+.plain {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}

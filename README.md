@@ -157,6 +157,8 @@ The page beside the glasses is the shop view: the same card text, the Notion-sha
 
 Copy `.env.example` to `.env`. With the file empty, `npm run dev` stays in mock mode: twelve shop items, an on-disk outbox at `data/telegram-outbox.json`, the spreadsheet under `data/outbox/`, and the built-in count parser.
 
+The shop page has a step-by-step **Connect this shop** screen at `?connect=1`. It shows whether this server’s Notion and Telegram connections are live. It never asks for a token. The values below stay in the server environment.
+
 ### Notion
 
 Create an internal integration and share one parent page with it. Do not use Google OAuth. The Even Hub WebView cannot complete it, and the glasses app should not hold a user token.

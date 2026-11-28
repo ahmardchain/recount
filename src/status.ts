@@ -23,7 +23,10 @@ export function mountStatus(actions: {
         <p class="eyebrow">Even G2 · R1 ring</p>
         <h1>Recount</h1>
       </div>
-      <p class="mode" id="mode">Checking the counter</p>
+      <div class="mode">
+        <p id="mode">Checking the counter</p>
+        <p><a href="?connect=1">Connect this shop</a></p>
+      </div>
     </header>
     <p class="lede">Count a shelf without putting the box down.</p>
     <div class="layout">
