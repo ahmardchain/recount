@@ -17,21 +17,33 @@
       <a class="wordmark" href="#top">
         <img src="images/logo.svg" alt="Recount" width="180" height="42">
       </a>
-      <nav class="nav" aria-label="Primary">
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <div class="nav-drawer-head">
+          <p class="nav-drawer-title">Menu</p>
+          <button class="nav-close" type="button" aria-label="Close menu">Close</button>
+        </div>
         <a href="#demo">Demo</a>
+        <a href="#why-glasses">Why glasses</a>
         <a href="#connect">Connect</a>
         <a href="#count">Count</a>
         <a href="#ledger">Ledger</a>
         <a href="#report">Report</a>
         <a href="#how">How it runs</a>
         <a href="#questions">Questions</a>
+        <a class="nav-drawer-github" href="https://github.com/ahmardchain/recount">View on GitHub</a>
       </nav>
       <div class="header-actions">
         <a class="btn btn-ghost" href="#demo">Watch the demo</a>
         <a class="btn btn-solid" href="https://github.com/ahmardchain/recount">View on GitHub</a>
+        <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <span class="menu-btn-bar" aria-hidden="true"></span>
+          <span class="menu-btn-bar" aria-hidden="true"></span>
+          <span class="menu-btn-bar" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
+  <div class="nav-backdrop" hidden></div>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -87,6 +99,36 @@
         <noscript>
           <p class="demo-link"><a href="https://youtu.be/D0BzZ7XodK8">Watch the demo on YouTube</a></p>
         </noscript>
+      </div>
+    </section>
+
+
+    <section id="why-glasses" class="section why-glasses" aria-labelledby="why-glasses-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Why glasses</p>
+          <h2 id="why-glasses-title">Why glasses, not a phone</h2>
+          <p>Counting happens with both hands on the shelf or the box. A phone takes one of those hands, and your eyes leave the shelf.</p>
+        </header>
+        <div class="compare">
+          <article>
+            <h3>On a phone</h3>
+            <ul>
+              <li>One hand holds the phone.</li>
+              <li>Your eyes go down to the screen, then back to the shelf.</li>
+              <li>Dusty or full hands have to touch the glass.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>On the glasses</h3>
+            <ul>
+              <li>Both hands stay on the stock.</li>
+              <li>The count card sits on the lens, in view of the shelf.</li>
+              <li>The R1 ring and voice confirm, skip, or speak the count. You do not touch a screen.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="why-note">The owner still gets the stock sheet on Telegram. Recount is a hackathon build, run in the Even Hub simulator, and is not yet in the Even Hub store.</p>
       </div>
     </section>
 
@@ -480,9 +522,11 @@
         <li><a href="https://x.com/Ahmardchain">X @Ahmardchain</a></li>
         <li><a href="/glasses/?demo=1">Live demo</a></li>
         <li><a href="#demo">Watch the demo</a></li>
+        <li><a href="#why-glasses">Why glasses</a></li>
         <li><a href="#connect">Connect your shop</a></li>
       </ul>
     </div>
   </footer>
+  <script src="menu.js" defer></script>
 </body>
 </html>

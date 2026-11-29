@@ -180,6 +180,53 @@ a:hover {
   flex-wrap: wrap;
 }
 
+.menu-btn,
+.nav-drawer-head,
+.nav-drawer-github,
+.nav-backdrop {
+  display: none;
+}
+
+/* Why glasses, not a phone */
+.compare {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.compare article {
+  margin: 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.compare h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.compare ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.compare li {
+  margin: 0;
+  color: var(--muted);
+  padding-left: 0;
+}
+
+.why-note {
+  margin: 1.75rem 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -881,6 +928,20 @@ a:hover {
 }
 
 
+
+@media (min-width: 1200px) {
+  .header-inner,
+  .nav,
+  .header-actions {
+    flex-wrap: nowrap;
+  }
+
+  .nav a,
+  .header-actions .btn {
+    white-space: nowrap;
+  }
+}
+
 /* Stack the ledger on small screens so no columns are clipped. */
 @media (max-width: 719px) {
   .table-scroll {
@@ -959,6 +1020,11 @@ a:hover {
 
 /* Responsive */
 @media (min-width: 720px) {
+  .compare {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2.5rem;
+  }
+
   .hud-pair {
     grid-template-columns: 1fr 1fr;
     align-items: start;
@@ -1046,15 +1112,157 @@ a:hover {
   }
 }
 
-@media (max-width: 879px) {
+@media (max-width: 1199px) {
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .header-actions .btn-solid {
+    white-space: nowrap;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
   .header-actions .btn-ghost {
     display: none;
   }
 
+  .menu-btn {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .menu-btn:hover,
+  .menu-btn:focus-visible {
+    border-color: var(--ink);
+  }
+
+  .menu-btn-bar {
+    display: block;
+    width: 1.05rem;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: rgba(20, 20, 20, 0.35);
+  }
+
+  .nav-backdrop[hidden] {
+    display: none;
+  }
+
+  .nav-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 1.25rem;
+    padding: 0 0 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-drawer-title {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-ink);
+  }
+
+  .nav-close {
+    margin: 0;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-close:hover,
+  .nav-close:focus-visible {
+    border-color: var(--ink);
+  }
+
+  .nav-drawer-github {
+    display: inline-flex;
+    margin-top: 0.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+  }
+
   .nav {
-    order: 3;
-    flex-basis: 100%;
-    margin-left: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    width: min(20.5rem, 86vw);
+    margin: 0;
+    padding: 1.25rem 1.35rem 2rem;
+    overflow-y: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    background: var(--paper);
+    border-left: 1px solid var(--line);
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+
+  .nav a {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.0625rem;
+  }
+
+  body.nav-open {
+    overflow: hidden;
+  }
+
+  body.nav-open .site-header {
+    z-index: 20;
+  }
+
+  body.nav-open .nav {
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 1199px) and (prefers-reduced-motion: no-preference) {
+  .nav {
+    transition: transform 0.2s ease, visibility 0.2s ease;
   }
 }
 
