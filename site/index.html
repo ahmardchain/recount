@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recount — Count a shelf without putting the box down</title>
+  <meta name="description" content="Hands-free stock counting on Even Realities G2 glasses and the R1 ring. One shelf at a time, then a Telegram alert and an Excel sheet for the owner. Open source.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">
+        <img src="images/logo.svg" alt="Recount" width="180" height="42">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#connect">Connect</a>
+        <a href="#count">Count</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#report">Report</a>
+        <a href="#how">How it runs</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#demo">Watch the demo</a>
+        <a class="btn btn-solid" href="https://github.com/ahmardchain/recount">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Count a shelf without putting the box down.</h1>
+          <p class="lede">Hands-free stock counting on Even Realities G2 glasses and the R1 ring. Made for small shops, pharmacies, cafes, and stockrooms.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="/glasses/?demo=1">Try the live demo</a>
+            <a class="btn btn-ghost" href="#demo">Watch the demo</a>
+          </div>
+          <p class="status">A hackathon build. The <a href="/glasses/?demo=1">live glasses page</a> and <a href="/api/health">mock API</a> are on this site. Recount has been run in the Even Hub simulator, and is not yet in the Even Hub store.</p>
+        </div>
+        <div class="hero-visual">
+          <figure class="hud">
+            <div class="hud-bezel">
+              <img src="images/lens-item.png" width="576" height="288" alt="Glasses display for Aisle B, shelf B3: Coke 50cl, expected 24, count 24. Ring hints: scroll to change the count, tap to confirm, double-tap to skip, hold to speak.">
+            </div>
+            <figcaption>Shelf B3 on the glasses — Coke 50cl, expected 24.</figcaption>
+          </figure>
+          <aside class="mini-ledger" aria-label="Aisle B variance, from the live run">
+            <p class="mini-ledger-kicker">Live run · Aisle B</p>
+            <ul>
+              <li><span>B3 Coke 50cl</span><span class="var short">21/24 −3</span></li>
+              <li><span>B4 Water 75cl</span><span class="var short">38/40 −2</span></li>
+              <li><span>B5 Milk 1L</span><span class="var even">12/12 · even</span></li>
+              <li><span>B6 Oats 500g</span><span class="var is-skipped">skipped</span></li>
+            </ul>
+            <p class="mini-total">3 counted · 1 skipped · variance <strong>−5</strong></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo" aria-labelledby="demo-title">
+      <div class="wrap narrow">
+        <header class="section-head">
+          <p class="kicker">The demo</p>
+          <h2 id="demo-title">Watch the demo</h2>
+          <p>A 1 minute 28 second walkthrough of Recount.</p>
+        </header>
+        <div class="demo-embed">
+          <iframe
+            src="https://www.youtube.com/embed/D0BzZ7XodK8"
+            title="Recount demo video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <p class="demo-link"><a href="https://youtu.be/D0BzZ7XodK8">Watch on YouTube</a></p>
+        <noscript>
+          <p class="demo-link"><a href="https://youtu.be/D0BzZ7XodK8">Watch the demo on YouTube</a></p>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="connect" class="section connect" aria-labelledby="connect-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Shop setup</p>
+          <h2 id="connect-title">How to connect your shop</h2>
+          <p>Do this once. Tokens stay on the server you run. The connect screen never asks for a token, and it never shows one.</p>
+        </header>
+        <ol class="connect-steps">
+          <li>
+            <p class="step-num" aria-hidden="true">01</p>
+            <h3>Create a Notion integration</h3>
+            <p>Create a Notion integration and share the stock page or database with it.</p>
+          </li>
+          <li>
+            <p class="step-num" aria-hidden="true">02</p>
+            <h3>Create a Telegram bot</h3>
+            <p>Create a Telegram bot with <a href="https://t.me/BotFather" rel="noreferrer">BotFather</a> and send it a message.</p>
+          </li>
+          <li>
+            <p class="step-num" aria-hidden="true">03</p>
+            <h3>Open the connect screen</h3>
+            <p>Open the <a href="/glasses/?connect=1">connect screen</a> and put the Notion and Telegram details on the server, not on the page. When both say Live, you are ready.</p>
+          </li>
+          <li>
+            <p class="step-num" aria-hidden="true">04</p>
+            <h3>Count an aisle</h3>
+            <p>The count is saved to the Notion stock list, and the owner gets a Telegram message with shortages first, then the spreadsheet.</p>
+          </li>
+        </ol>
+        <p class="connect-cta"><a class="btn btn-solid" href="/glasses/?connect=1">Open the connect screen</a></p>
+      </div>
+    </section>
+
+    <section id="count" class="section count" aria-labelledby="count-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">The count</p>
+          <h2 id="count-title">Work down the aisle, one shelf at a time.</h2>
+          <p>The glasses show the item in front of you and how many you should have. You set the count with the ring, or you say it out loud, then move on.</p>
+        </header>
+
+        <figure class="scene">
+          <img src="images/scene-shelf.jpg" width="1024" height="768" alt="Illustration of a stock counter looking down a drinks aisle, wearing Even Realities G2 glasses. A real Recount screen is overlaid: Aisle B 1 of 4, shelf B3, Coke 50cl, expected 24, count 24.">
+          <figcaption>Illustration, with a real Recount screen overlaid: shelf B3, Coke 50cl, expected 24.</figcaption>
+        </figure>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-copy">
+              <p class="step-num" aria-hidden="true">01</p>
+              <h3>See the expected count.</h3>
+              <p>Each shelf comes up on its own. You get the aisle, the shelf code, the product, and the number the shop should be holding.</p>
+            </div>
+            <figure class="hud">
+              <div class="hud-bezel">
+                <img src="images/lens-item.png" width="576" height="288" alt="Aisle B 1 of 4. Shelf B3, Coke 50cl, expected 24, count 24.">
+              </div>
+              <figcaption>The first shelf in Aisle B, ready to count.</figcaption>
+            </figure>
+          </li>
+
+          <li class="step">
+            <div class="step-copy">
+              <p class="step-num" aria-hidden="true">02</p>
+              <h3>Scroll the R1 ring.</h3>
+              <p>Turn the ring until the number matches what is on the shelf. The expected count stays in view, so you can see a shortfall as you go.</p>
+            </div>
+            <figure class="hud">
+              <div class="hud-bezel">
+                <img src="images/lens-scroll.png" width="576" height="288" alt="Same shelf, count scrolled from 24 down to 21.">
+              </div>
+              <figcaption>Coke scrolled to 21, three under the expected 24.</figcaption>
+            </figure>
+          </li>
+
+          <li class="step">
+            <div class="step-copy">
+              <p class="step-num" aria-hidden="true">03</p>
+              <h3>Tap to confirm. You have three seconds to undo.</h3>
+              <p>A short press saves the count. If you mistap, a second window lets you cancel before it is written.</p>
+            </div>
+            <div class="hud-pair">
+              <figure class="hud">
+                <div class="hud-bezel">
+                  <img src="images/lens-confirm.png" width="576" height="288" alt="Confirm screen: 21, 3 short. Tap to save, double-tap to cancel.">
+                </div>
+                <figcaption>Confirm 21, marked 3 short.</figcaption>
+              </figure>
+              <figure class="hud">
+                <div class="hud-bezel">
+                  <img src="images/lens-undo.png" width="576" height="288" alt="Undo window after a confirm, before the count is saved.">
+                </div>
+                <figcaption>Three seconds to undo a mistap.</figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-copy">
+              <p class="step-num" aria-hidden="true">04</p>
+              <h3>Hold the ring and speak.</h3>
+              <p>When both hands are on the box, hold the ring and say the count. “Thirty-eight, one damaged” is enough. Recount parses the number and the damaged note.</p>
+            </div>
+            <div class="hud-pair">
+              <figure class="hud">
+                <div class="hud-bezel">
+                  <img src="images/lens-listening.png" width="576" height="288" alt="Voice screen: Listening. Say the count. Release to parse.">
+                </div>
+                <figcaption>Hold to talk, release to parse.</figcaption>
+              </figure>
+              <figure class="hud">
+                <div class="hud-bezel">
+                  <img src="images/lens-voice.png" width="576" height="288" alt="Voice confirm: 38, 2 short, 1 damaged. Tap to save, double-tap to cancel.">
+                </div>
+                <figcaption>Water counted at 38, one damaged.</figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-copy">
+              <p class="step-num" aria-hidden="true">05</p>
+              <h3>Skip a shelf and come back.</h3>
+              <p>If you cannot reach an item, double-tap to skip it. The row stays open in the ledger as pending, so it is not forgotten at the end of the aisle.</p>
+              <div class="skip-ticket" role="note">
+                <span class="mono">B6</span>
+                <span>Oats 500g</span>
+                <span class="var is-skipped">skipped · pending</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-copy">
+              <p class="step-num" aria-hidden="true">06</p>
+              <h3>Read the aisle in one tally.</h3>
+              <p>When the last shelf is done, the glasses show how many items you counted, how many you skipped, and the total variance.</p>
+            </div>
+            <figure class="hud">
+              <div class="hud-bezel">
+                <img src="images/lens-summary.png" width="576" height="288" alt="Aisle B done. 3 counted, variance minus 5. Tap to send the report.">
+              </div>
+              <figcaption>Aisle B closed: 3 counted, variance −5.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ledger" class="section ledger" aria-labelledby="ledger-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">The ledger</p>
+          <h2 id="ledger-title">Aisle B, as it was counted.</h2>
+          <p>This table is from a live run in the official Even Hub simulator. Nothing here is made up for the page.</p>
+        </header>
+
+        <div class="ledger-card">
+          <div class="ledger-meta">
+            <div>
+              <p class="ledger-label">Aisle</p>
+              <p class="ledger-value">B</p>
+            </div>
+            <div>
+              <p class="ledger-label">Counted</p>
+              <p class="ledger-value">3</p>
+            </div>
+            <div>
+              <p class="ledger-label">Skipped</p>
+              <p class="ledger-value">1</p>
+            </div>
+            <div>
+              <p class="ledger-label">Variance</p>
+              <p class="ledger-value short">−5</p>
+            </div>
+          </div>
+
+          <div class="table-scroll" tabindex="0">
+            <table class="sheet">
+              <caption>Sheet preview · Aisle B</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Shelf</th>
+                  <th scope="col">Item</th>
+                  <th scope="col" class="num">Exp</th>
+                  <th scope="col" class="num">Actual</th>
+                  <th scope="col" class="num">Var</th>
+                  <th scope="col" class="num">Dmg</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">B3</td>
+                  <td data-count="21/24 −3">Coke 50cl</td>
+                  <td class="num">24</td>
+                  <td class="num">21</td>
+                  <td class="num short">−3</td>
+                  <td class="num">0</td>
+                  <td>Counted</td>
+                </tr>
+                <tr>
+                  <td class="mono">B4</td>
+                  <td data-count="38/40 −2 · 1 damaged">Water 75cl</td>
+                  <td class="num">40</td>
+                  <td class="num">38</td>
+                  <td class="num short">−2</td>
+                  <td class="num">1</td>
+                  <td>Counted</td>
+                </tr>
+                <tr>
+                  <td class="mono">B5</td>
+                  <td data-count="12/12 · even">Milk 1L</td>
+                  <td class="num">12</td>
+                  <td class="num">12</td>
+                  <td class="num even">0</td>
+                  <td class="num">0</td>
+                  <td>Counted</td>
+                </tr>
+                <tr>
+                  <td class="mono">B6</td>
+                  <td data-count="skipped · pending">Oats 500g</td>
+                  <td class="num">18</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td>Pending</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <figure class="scene">
+          <img src="images/scene-stockroom.jpg" width="1024" height="768" alt="Illustration of a stockroom worker carrying a box, wearing Even Realities G2 glasses. A real Recount aisle-summary screen is overlaid: Aisle B done, 3 counted, variance minus 5.">
+          <figcaption>Illustration, with the real aisle-summary screen from the live run: 3 counted, variance −5.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="report" class="section report" aria-labelledby="report-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">The report</p>
+          <h2 id="report-title">The shortfalls reach the owner first.</h2>
+          <p>One tap on the ring sends the aisle out of the stockroom. The owner gets a Telegram alert, then the full count as an Excel spreadsheet. The same rows are written live to your Notion database.</p>
+        </header>
+
+        <figure class="scene">
+          <img src="images/scene-telegram.jpg" width="1024" height="768" alt="Illustration of a cafe worker looking at a phone, wearing Even Realities G2 glasses. A real Recount sheet-sent screen is overlaid: report sent, shortfalls are with the owner, sheet sent to Telegram.">
+          <figcaption>Illustration, with the real sheet-sent screen. Shortfalls are already with the owner on Telegram.</figcaption>
+        </figure>
+
+        <div class="handoff">
+          <article class="alert-card">
+            <p class="alert-kicker">Telegram alert</p>
+            <h3>Owner alert and aisle sheet</h3>
+            <dl class="alert-meta">
+              <div><dt>Aisle</dt><dd>B</dd></div>
+              <div><dt>Counter</dt><dd>Simulator</dd></div>
+              <div><dt>Counted</dt><dd>3</dd></div>
+              <div><dt>Skipped</dt><dd>1</dd></div>
+              <div><dt>Variance</dt><dd>−5</dd></div>
+            </dl>
+            <div class="alert-block">
+              <p class="alert-label">Short</p>
+              <ul>
+                <li>B3 Coke 50cl 21/24 (−3)</li>
+                <li>B4 Water 75cl 38/40 (−2), 1 damaged</li>
+              </ul>
+            </div>
+            <div class="alert-block">
+              <p class="alert-label">Even</p>
+              <ul>
+                <li>B5 Milk 1L 12/12 (0)</li>
+              </ul>
+            </div>
+            <p class="alert-file"><span class="mono">recount-aisle-b-2026-11-26.xlsx</span> · Recount · Aisle B · 26 Nov 2026</p>
+          </article>
+
+          <div class="handoff-side">
+            <figure class="hud">
+              <div class="hud-bezel">
+                <img src="images/lens-sheet-sent.png" width="1152" height="576" alt="Glasses confirm the report has been sent. Shortfalls are with the owner. Sheet sent to Telegram.">
+              </div>
+              <figcaption>The glasses confirm the sheet is on its way.</figcaption>
+            </figure>
+            <ul class="handoff-points">
+              <li><strong>Telegram</strong> lists short items first, then even rows, then the spreadsheet file.</li>
+              <li><strong>Excel</strong> has every shelf, expected and actual counts, variance, damaged items, and status.</li>
+              <li><strong>Notion</strong> receives the same counts as they are confirmed, in your own database.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hands-free" class="section hands" aria-labelledby="hands-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Why the glasses</p>
+          <h2 id="hands-title">Keep the box in your hands.</h2>
+          <p>A paper sheet wants a free hand and is easy to lose. A phone wants you to look down. Recount stays in front of your eyes, so you can hold the stock, walk the aisle, and still see the expected count.</p>
+        </header>
+
+        <figure class="scene">
+          <img src="images/scene-pharmacy.jpg" width="1024" height="768" alt="Illustration of a pharmacist reaching for a box, wearing Even Realities G2 glasses. A real Recount aisle-summary screen is overlaid: Aisle B done, 3 counted, variance minus 5.">
+          <figcaption>Illustration of a pharmacy aisle, with the real aisle-summary screen from the live run.</figcaption>
+        </figure>
+        <ul class="reasons">
+          <li>
+            <h3>No clipboard</h3>
+            <p>The expected number sits on the lens. You do not put the box down to write.</p>
+          </li>
+          <li>
+            <h3>No missed skip</h3>
+            <p>A shelf you cannot reach stays pending, instead of disappearing from a paper list.</p>
+          </li>
+          <li>
+            <h3>No lost sheet</h3>
+            <p>The owner already has the alert and the spreadsheet when you leave the aisle.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">How it runs</p>
+          <h2 id="how-title">A small app on the glasses, with tools you already have.</h2>
+          <p>Recount is open source. You run it yourself, with your own Notion workspace and your own Telegram bot.</p>
+        </header>
+        <ul class="tech">
+          <li>
+            <h3>Even Hub SDK 0.0.16</h3>
+            <p>The aisle cards, ring actions, and voice input run on Even Realities G2 glasses, or in the official simulator.</p>
+          </li>
+          <li>
+            <h3>Notion API</h3>
+            <p>Confirmed counts are written live to a Notion database you own.</p>
+          </li>
+          <li>
+            <h3>Telegram Bot API</h3>
+            <p>The owner alert and the Excel aisle sheet are sent by your bot, to your chat.</p>
+          </li>
+        </ul>
+        <p class="how-note">Built for the Heads Up: Even Realities Hackathon, for Track 04 AI Assistants &amp; Work and the Best Telegram prize. Made by Ahmard.</p>
+      </div>
+    </section>
+
+    <section id="questions" class="section faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <header class="section-head">
+          <p class="kicker">Questions</p>
+          <h2 id="faq-title">Plain answers before you clone the repo.</h2>
+        </header>
+        <div class="faq-list">
+          <details>
+            <summary>What do I need to run Recount?</summary>
+            <p>Even Realities G2 glasses and the R1 ring to use it as intended, a Notion database, and a Telegram bot. Tokens stay on a Node server you run. A public mock API is already on this site at <a href="/api/health">/api/health</a>, with sample shop data and no Notion or Telegram keys. Live write-back still needs your own keys.</p>
+          </details>
+          <details>
+            <summary>Does it work without glasses?</summary>
+            <p>Yes. You can open the <a href="/glasses/?demo=1">public glasses page</a> in a browser, and you can run the full ring flow in the official Even Hub simulator, which is how this build was written and demonstrated. The simulator is enough to count an aisle, write to Notion, and send the Telegram sheet.</p>
+          </details>
+          <details>
+            <summary>Where does the count data go?</summary>
+            <p>To your own Notion database and your own Telegram chat. Recount does not keep a hosted copy of your stock counts. Your Notion and Telegram keys stay on the server you run.</p>
+          </details>
+          <details>
+            <summary>Is it free and open source?</summary>
+            <p>Yes. The code is public at <a href="https://github.com/ahmardchain/recount">github.com/ahmardchain/recount</a>. There is no paid plan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top">
+        <img src="images/logo.svg" alt="Recount" width="160" height="37">
+      </a>
+      <p class="footer-credit">Made by Ahmard for the Heads Up: Even Realities Hackathon.</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ahmardchain/recount">GitHub</a></li>
+        <li><a href="https://x.com/Ahmardchain">X @Ahmardchain</a></li>
+        <li><a href="/glasses/?demo=1">Live demo</a></li>
+        <li><a href="#demo">Watch the demo</a></li>
+        <li><a href="#connect">Connect your shop</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -16,7 +16,7 @@ Recount is ring-first and hands-free. The count stays on the Even Realities G2 l
 
 Submitted on 26 Nov 2026 to the DoraHacks “Heads Up: Even Realities Hackathon”, Track 04 (AI Assistants & Work) and Best Telegram.
 
-Watch the [demo video](https://youtu.be/Hj2fdArDaIg), or jump to [For judges](#for-judges) for every live link.
+Watch the [demo video](https://youtu.be/D0BzZ7XodK8) (1 min 28 s), or jump to [For judges](#for-judges) for every live link.
 
 The glasses page is an Even Hub app. It uses `@evenrealities/even_hub_sdk` **0.0.16** (Even App 2.2.10 or newer) and is exercised in `@evenrealities/evenhub-simulator` **0.9.5**. The phone WebView never talks to Notion, Telegram, or a model vendor. A small Node server holds those tokens.
 
@@ -26,7 +26,7 @@ Aisle card from the Even Hub simulator 0.9.5, at the G2 display size of 576×288
 
 ## For judges
 
-About 3 minutes in total, not counting the [demo video](https://youtu.be/Hj2fdArDaIg) (1 min 37 s, official Even Hub simulator, with captions):
+About 3 minutes in total, not counting the [demo video](https://youtu.be/D0BzZ7XodK8) (1 min 28 s):
 
 1. **(30 s)** Open the [site](https://recount-beryl.vercel.app). This is the marketing page, with live Telegram phone photos further down.
 2. **(1 min)** Click **Try the live demo**, or open the [glasses page](https://recount-beryl.vercel.app/glasses/?demo=1) directly. That is the Even Hub app and the shop view beside it, talking to the mock API on the same origin. It is a browser page, not a G2 headset run. Ring gestures need the Even Hub simulator, which you can start locally (see [Run locally](#run-locally)).
@@ -40,7 +40,7 @@ About 3 minutes in total, not counting the [demo video](https://youtu.be/Hj2fdAr
 | Site | https://recount-beryl.vercel.app |
 | Glasses page | https://recount-beryl.vercel.app/glasses/?demo=1 |
 | Mock API health | https://recount-beryl.vercel.app/api/health |
-| Demo video | https://youtu.be/Hj2fdArDaIg |
+| Demo video | https://youtu.be/D0BzZ7XodK8 |
 | CI | https://github.com/ahmardchain/recount/actions/workflows/ci.yml |
 | Repository | https://github.com/ahmardchain/recount |
 

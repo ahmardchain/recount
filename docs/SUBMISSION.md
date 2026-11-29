@@ -38,7 +38,7 @@ Notion uses a server-side internal integration, because Google OAuth does not wo
 | Field | Value |
 | --- | --- |
 | Repository | https://github.com/ahmardchain/recount |
-| Demo video | https://youtu.be/Hj2fdArDaIg — official Even Hub simulator, under two minutes. Script in `docs/DEMO_SCRIPT.md` |
+| Demo video | https://youtu.be/D0BzZ7XodK8 (1 min 28 s). Script in `docs/DEMO_SCRIPT.md` |
 | Even Hub build | PLACEHOLDER — `.ehpk` only if the owner packs and uploads it |
 | Site | https://recount-beryl.vercel.app |
 | Live glasses page | https://recount-beryl.vercel.app/glasses/?demo=1 |
